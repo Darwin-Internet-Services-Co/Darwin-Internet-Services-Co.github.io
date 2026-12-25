@@ -2,8 +2,8 @@
 
 | Repository | Site | Published when |
 | ---------- | ---- | -------------- |
-| `Darwin-Internet-Services-Co-staging.github.io` | Staging preview | You push to `main` |
-| `Darwin-Internet-Services-Co.github.io` | <https://darwininternetservices.com/> | You run **Release to production** |
+| `Darwin-Internet-Services-Co-staging.github.io` | <https://darwin-internet-services-co.github.io/Darwin-Internet-Services-Co-staging.github.io/> | You push to `main` |
+| `Darwin-Internet-Services-Co.github.io` | <https://darwin-internet-services-co.github.io/> (moves to `darwininternetservices.com` once DNS is set up) | You run **Release to production** |
 
 Make every change in `Darwin-Internet-Services-Co-staging.github.io`. A release replaces everything in the
 production repository except its `.github` folder.
