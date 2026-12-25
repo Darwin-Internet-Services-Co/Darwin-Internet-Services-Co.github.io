@@ -1,27 +1,19 @@
 ---
-title: "Darwin Internet Services | Building an operating system and the hardware to run it"
-description: "Darwin Internet Services is building a server-class operating system and the hardware to run it. Both are in development."
+title: "Darwin Internet Services, Co. | Building an operating system and the hardware to run it"
+description: "Darwin Internet Services, Co. is building a server-class operating system and the hardware to run it. Both are in development."
 ---
-<section class="slide">
+<section class="slide slide-dark hero">
   <div class="wrap hero-grid">
     <div>
       <h1>We are building an operating system and the hardware to run it</h1>
-      <p class="lead">Darwin Internet Services is designing a server-class platform in which the two are made for each other. It is in development and has not been released yet.</p>
+      <p class="lead">Darwin Internet Services, Co. is designing a server-class platform in which the two are made for each other. It is in development and has not been released yet.</p>
       <p class="actions">
         <a class="button" href="{{ '/about.html' | relative_url }}">About the company</a>
       </p>
     </div>
-    <svg class="stack" viewBox="0 0 360 330" role="img" aria-label="Diagram: the operating system as a layer sitting directly on top of the hardware layer">
-      <path class="hw-left" d="M20 210v36l160 74v-36z"/>
-      <path class="hw-right" d="M340 210v36l-160 74v-36z"/>
-      <path class="hw-top" d="M180 136l160 74-160 74-160-74z"/>
-      <path class="link" d="M20 120v90M340 120v90"/>
-      <path class="os-left" d="M20 84v36l160 74v-36z"/>
-      <path class="os-right" d="M340 84v36l-160 74v-36z"/>
-      <path class="os-top" d="M180 10l160 74-160 74-160-74z"/>
-      <text class="on-dark" x="180" y="89">Operating system</text>
-      <text class="on-light" x="180" y="256">Hardware</text>
-    </svg>
+    <div class="hero-logo">
+      <img src="{{ '/assets/img/logo-glass.webp' | relative_url }}" alt="" width="1200" height="1200">
+    </div>
   </div>
 </section>
 
@@ -35,15 +27,32 @@ description: "Darwin Internet Services is building a server-class operating syst
 <section class="slide">
   <div class="wrap">
     <h2>What we are building</h2>
-    <div class="two-up">
-      <article>
-        <h3>The operating system</h3>
-        <p>A server-class operating system, still being built. Our goal for the finished release is an enterprise-grade system that is production ready, compliant and fully supported.</p>
-      </article>
-      <article>
-        <h3>The hardware</h3>
-        <p>Our own hardware design, also in progress. It is being made for this operating system and is proprietary to our platform.</p>
-      </article>
+    <div class="platform">
+      <svg class="stack" viewBox="0 0 360 330" role="img" aria-label="Diagram: the operating system as a layer sitting directly on top of the hardware layer">
+        <defs>
+          <linearGradient id="os-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8431f"/><stop offset=".5" stop-color="#d11f62"/><stop offset="1" stop-color="#7a1fb0"/></linearGradient>
+          <linearGradient id="hw-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5060"/><stop offset="1" stop-color="#22252e"/></linearGradient>
+        </defs>
+        <path class="hw-left" d="M20 210v36l160 74v-36z"/>
+        <path class="hw-right" d="M340 210v36l-160 74v-36z"/>
+        <path fill="url(#hw-top)" d="M180 136l160 74-160 74-160-74z"/>
+        <path class="link" d="M20 120v90M340 120v90"/>
+        <path class="os-left" d="M20 84v36l160 74v-36z"/>
+        <path class="os-right" d="M340 84v36l-160 74v-36z"/>
+        <path fill="url(#os-top)" d="M180 10l160 74-160 74-160-74z"/>
+        <text x="180" y="89">Operating system</text>
+        <text x="180" y="256">Hardware</text>
+      </svg>
+      <div class="platform-text">
+        <article>
+          <h3>The operating system</h3>
+          <p>A server-class operating system, still being built. Our goal for the finished release is an enterprise-grade system that is production ready, compliant and fully supported.</p>
+        </article>
+        <article>
+          <h3>The hardware</h3>
+          <p>Our own hardware design, also in progress. It is being made for this operating system and is proprietary to our platform.</p>
+        </article>
+      </div>
     </div>
   </div>
 </section>

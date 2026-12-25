@@ -1,6 +1,10 @@
-title: Darwin Internet Services
+title: Darwin Internet Services, Co.
 url: https://darwininternetservices.com
 staging: false
+
+# Address the contact form sends to, for example https://formspree.io/f/abcdwxyz
+# While this is empty, the live site shows "coming soon" instead of the form.
+contact_form_endpoint: ""
 
 defaults:
   - scope:
@@ -12,4 +16,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - brand
   - vendor

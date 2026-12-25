@@ -1,11 +1,60 @@
 ---
-title: "Contact | Darwin Internet Services"
-description: "Contact Darwin Internet Services."
+title: "Contact | Darwin Internet Services, Co."
+description: "Contact Darwin Internet Services, Co."
 noindex: true
 ---
 <section class="wrap page-head">
   <h1>Contact us</h1>
-  <!-- TODO: replace this line with the contact form, then remove
-       "noindex: true" from the top of this file. -->
+{%- if site.contact_form_endpoint != "" or site.staging %}
+  <p class="lead">Send us a message and we will reply by email.</p>
+</section>
+
+<section class="wrap section">
+  <form class="contact-form" id="contact-form" method="post"{% if site.contact_form_endpoint != "" %} action="{{ site.contact_form_endpoint }}"{% endif %}>
+    <p class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+    </p>
+
+    <p class="field">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    </p>
+
+    <fieldset class="field phone">
+      <legend>Phone number <span class="optional">(optional)</span></legend>
+      <div>
+        <label for="country-code">Country code</label>
+        <select id="country-code" name="country_code" autocomplete="tel-country-code">
+          {%- for c in site.data.calling_codes %}
+          <option value="+{{ c.code }}"{% if c.iso == "US" %} selected{% endif %}>{{ c.name }} (+{{ c.code }})</option>
+          {%- endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="phone">Number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel-national" maxlength="30">
+      </div>
+    </fieldset>
+
+    <p class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="7" maxlength="5000" required></textarea>
+    </p>
+
+    <!-- Spam trap: people never see this field, but bots fill it in. -->
+    <p class="trap" aria-hidden="true">
+      <label for="website">Leave this empty</label>
+      <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+    </p>
+
+    <button class="button" type="submit">Send message</button>
+    <p class="form-status" id="form-status" role="status"></p>
+    <p class="form-note">We use these details only to reply to you.</p>
+  </form>
+  <script src="{{ '/assets/js/contact-form.js' | relative_url }}" defer></script>
+</section>
+{%- else %}
   <p class="lead">Our contact form is coming soon.</p>
 </section>
+{%- endif %}
