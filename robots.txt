@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://darwin-internet-services-co.github.io/sitemap.xml
+Sitemap: https://darwininternetservices.com/sitemap.xml
