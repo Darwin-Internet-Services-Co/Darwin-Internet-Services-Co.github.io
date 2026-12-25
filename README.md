@@ -24,7 +24,8 @@ _data/navigation.yml     Menu links
 _data/calling_codes.yml  Country codes for the contact form
 _config.yml              Site settings
 _config.staging.yml      Extra settings for staging: banner, hidden from search
-assets/                  Stylesheet, script, fonts and images
+assets/                  Stylesheet, script, fonts and the logo files the site uses
+brand/                   Full set of logo files (not published on the site)
 .github/workflows/       Build and publish steps (different in each repository)
 ```
 
@@ -47,13 +48,17 @@ Then open <http://localhost:4000>.
 
 ## Brand
 
-A new logo is being designed. Until then the site uses the company name on its own.
+The logo is a blue-white star rising behind a glass server rack, with a glowing tree of life on
+the front. The dark wiring behind the glass follows Charles Darwin's 1837 tree sketch.
+Use `brand/logo-glass.png` on screens and the `flat` files for one-color work, print and
+engraving. The page header and browser tab use a simpler drawing made for small sizes.
 
 | Use | Color |
 | --- | ----- |
 | Backgrounds and text | `#0b0c10`, `#ffffff`, `#f4f4f7`, `#555b68` |
 | Links | `#a3176e`, hover `#6f1391`. In dark mode `#ff9b63`, hover `#ffc566` |
-| Sunset, top to bottom | `#ffba3a` `#ff7a22` `#ff483a` `#e82268` `#aa1896` `#681ab0` |
+| Star | `#ffffff` `#d3efff` `#6cbcff` `#1f7bf2` |
+| Rack, top to bottom | `#ffba3a` `#ff7a22` `#ff483a` `#e82268` `#aa1896` `#681ab0` |
 
 Lettering is [Inter](https://rsms.me/inter/), regular and semibold.
 
