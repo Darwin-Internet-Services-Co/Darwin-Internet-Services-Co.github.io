@@ -2,15 +2,15 @@
 
 | Repository | Site | Published when |
 | ---------- | ---- | -------------- |
-| `website-staging` | Staging preview | You push to `main` |
+| `Darwin-Internet-Services-Co-staging.github.io` | Staging preview | You push to `main` |
 | `Darwin-Internet-Services-Co.github.io` | <https://darwininternetservices.com/> | You run **Release to production** |
 
-Make every change in `website-staging`. A release replaces everything in the
+Make every change in `Darwin-Internet-Services-Co-staging.github.io`. A release replaces everything in the
 production repository except its `.github` folder.
 
 ## Release
 
-1. Push to `main` in `website-staging` and check the staging site.
+1. Push to `main` in `Darwin-Internet-Services-Co-staging.github.io` and check the staging site.
 2. In the production repository, open **Actions > Release to production > Run workflow**.
 
 To undo a release, run it again with the full ID of an earlier staging commit.

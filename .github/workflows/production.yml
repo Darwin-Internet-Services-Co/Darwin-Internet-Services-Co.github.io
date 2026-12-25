@@ -16,7 +16,7 @@ on:
 env:
   # Without UTF-8 the link checker skips pages and still passes.
   LC_ALL: C.UTF-8
-  STAGING_REPOSITORY: ${{ github.repository_owner }}/website-staging
+  STAGING_REPOSITORY: ${{ github.repository_owner }}/Darwin-Internet-Services-Co-staging.github.io
 
 permissions:
   contents: read
