@@ -1,0 +1,111 @@
+name: Release to production
+
+# Run by hand: copies the staging repository here, then publishes it.
+# Push to main: publishes what is already here.
+on:
+  workflow_dispatch:
+    inputs:
+      staging_ref:
+        description: Staging branch or full commit ID to release
+        required: true
+        default: main
+  push:
+    branches: [main]
+    paths-ignore: [README.md]
+
+env:
+  # Without UTF-8 the link checker skips pages and still passes.
+  LC_ALL: C.UTF-8
+  STAGING_REPOSITORY: ${{ github.repository_owner }}/website-staging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    name: Copy from staging
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: production
+
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.STAGING_REPOSITORY }}
+          ref: ${{ inputs.staging_ref }}
+          path: staging
+          persist-credentials: false
+          # Only needed while the staging repository is private.
+          ssh-key: ${{ secrets.STAGING_DEPLOY_KEY }}
+
+      - name: Copy and commit
+        run: |
+          test -f staging/_config.yml
+          commit=$(git -C staging rev-parse HEAD)
+          # .github differs between the two repositories, so it is not copied.
+          rsync -a --delete --exclude=/.git --exclude=/.github staging/ production/
+          cd production
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Production already matches staging $commit." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Release staging $commit"
+          git push origin HEAD:main
+          echo "Released staging $commit." >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    name: Build and check
+    needs: copy
+    # Runs after a copy, or straight away on a push, where the copy is skipped.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.copy.result != 'failure' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Build
+        run: bundle exec jekyll build --strict_front_matter --baseurl "$BASE_PATH"
+        env:
+          JEKYLL_ENV: production
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Check links and images
+        run: bundle exec htmlproofer _site --disable-external --swap-urls "^$BASE_PATH/:/"
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    name: Publish
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

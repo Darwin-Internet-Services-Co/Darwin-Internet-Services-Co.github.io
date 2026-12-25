@@ -1,5 +1,11 @@
+---
+layout: null
+noindex: true
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://darwininternetservices.com/</loc></url>
-  <url><loc>https://darwininternetservices.com/about.html</loc></url>
+{%- assign pages = site.pages | where_exp: "p", "p.layout == 'default'" %}
+{%- for p in pages %}{% unless p.noindex %}
+  <url><loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc></url>
+{%- endunless %}{% endfor %}
 </urlset>

@@ -1,0 +1,3 @@
+# Added on top of _config.yml for the staging site.
+# Shows a banner and keeps every page out of search engines.
+staging: true

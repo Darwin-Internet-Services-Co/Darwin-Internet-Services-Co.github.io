@@ -201,3 +201,13 @@ a:hover { color: var(--accent-dark); }
   .hero-grid { grid-template-columns: 1fr 26rem; gap: 4rem; }
   .split { grid-template-columns: 17rem 1fr; }
 }
+
+/* Shown on the staging site only */
+.staging-banner {
+  margin: 0;
+  padding: 0.5rem 1.5rem;
+  background: #ffe08a;
+  color: #3d2c00;
+  font-weight: 600;
+  text-align: center;
+}

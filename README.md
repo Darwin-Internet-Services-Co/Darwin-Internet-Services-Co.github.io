@@ -1,58 +1,49 @@
-# Darwin-Internet-Services-Co.github.io
+# Darwin Internet Services website
 
-Production website for Darwin Internet Services, served by GitHub Pages at
-<https://darwininternetservices.com/>.
+| Repository | Site | Published when |
+| ---------- | ---- | -------------- |
+| `website-staging` | Staging preview | You push to `main` |
+| `Darwin-Internet-Services-Co.github.io` | <https://darwininternetservices.com/> | You run **Release to production** |
 
-The site is plain HTML and CSS. There is no build step.
+Make every change in `website-staging`. A release replaces everything in the
+production repository except its `.github` folder.
+
+## Release
+
+1. Push to `main` in `website-staging` and check the staging site.
+2. In the production repository, open **Actions > Release to production > Run workflow**.
+
+To undo a release, run it again with the full ID of an earlier staging commit.
 
 ## Structure
 
 ```
-index.html        Home
-about.html        About
-contact.html      Contact
-404.html          Shown for unknown addresses
-robots.txt        Search engine rules
-sitemap.xml       Pages for search engines
-CNAME             Custom domain for GitHub Pages
-.nojekyll         Tells GitHub Pages to serve the files as they are
-assets/css/       Stylesheet (colors are variables at the top)
-assets/fonts/     IBM Plex Sans (SIL Open Font License)
-assets/img/       Logo and favicon
+index.html, about.html, contact.html, 404.html   Page content
+_layouts/default.html    Header, footer and page head, shared by every page
+_data/navigation.yml     Menu links
+_config.yml              Site settings
+_config.staging.yml      Extra settings for staging: banner, hidden from search
+assets/                  Stylesheet, fonts and logo
+.github/workflows/       Build and publish steps (different in each repository)
 ```
+
+The site is built with [Jekyll](https://jekyllrb.com/). Write links inside the site as
+`{{ '/about.html' | relative_url }}` so they work in both places.
 
 ## Preview locally
 
-Links start at the site root, so use a local server instead of opening the files directly:
+With Ruby 3.3 installed:
 
 ```bash
-python3 -m http.server 8000
+bundle install
 ```
 
-Then open <http://localhost:8000>.
+```bash
+bundle exec jekyll serve --config _config.yml,_config.staging.yml
+```
 
-## Before launch
+Then open <http://localhost:4000>.
 
-Search for `TODO` to find the contact page, which is waiting for its form.
-When the form is added, remove `noindex` and add the page to `sitemap.xml`.
+## To do
 
-The header and footer are repeated in every HTML file, so change them in all of them.
-If the domain changes, update `CNAME`, the page heads, `robots.txt` and `sitemap.xml`.
-
-## Domain and HTTPS
-
-At the DNS provider for `darwininternetservices.com`, change only these web records.
-Leave the MX and TXT records alone, because email depends on them.
-
-| Type  | Name  | Value |
-| ----- | ----- | ----- |
-| A     | `@`   | `185.199.108.153` |
-| A     | `@`   | `185.199.109.153` |
-| A     | `@`   | `185.199.110.153` |
-| A     | `@`   | `185.199.111.153` |
-| CNAME | `www` | `darwin-internet-services-co.github.io` |
-
-Remove any other A or AAAA records on `@`, and any existing `www` record.
-Then, in the repository's Settings > Pages, check that the custom domain is set
-and turn on **Enforce HTTPS**. GitHub issues and renews the certificate for free;
-the option can take up to a day to become available after the DNS change.
+Search for `TODO`: the contact page is waiting for its form.

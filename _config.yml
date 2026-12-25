@@ -1,0 +1,15 @@
+title: Darwin Internet Services
+url: https://darwininternetservices.com
+staging: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

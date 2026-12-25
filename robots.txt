@@ -1,4 +1,8 @@
+---
+layout: null
+noindex: true
+---
 User-agent: *
 Allow: /
 
-Sitemap: https://darwininternetservices.com/sitemap.xml
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
