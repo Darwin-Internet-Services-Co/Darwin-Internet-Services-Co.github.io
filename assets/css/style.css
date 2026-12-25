@@ -115,7 +115,7 @@ a:hover { color: var(--accent-dark); }
 
 .site-header { background: var(--bg-dark); color: #fff; }
 
-/* The logo's sunset, as a thin line under the header */
+/* The brand's sunset colors, as a thin line under the header */
 .site-header::after { content: ""; display: block; height: 3px; background: var(--sunset); }
 
 .site-header .wrap {
@@ -161,7 +161,6 @@ a:hover { color: var(--accent-dark); }
   text-underline-offset: 0.4em;
 }
 
-.brand img { margin: -7px; }
 
 .site-header nav { margin-left: auto; }
 .theme-toggle {
@@ -238,13 +237,8 @@ a:hover { color: var(--accent-dark); }
 .slide-dark { background: var(--band); color: #fff; }
 .slide-dark .lead { color: #c9ccd6; }
 
-.hero-grid { display: grid; gap: 3rem; align-items: center; }
 
 .hero { min-height: min(40rem, 88vh); background: radial-gradient(circle at 78% 50%, #35122f, var(--bg-dark) 34rem); }
-.hero-logo { width: 100%; max-width: 14rem; }
-/* The image has room around the logo for its glow; pull that outside the layout */
-.hero-logo img { display: block; width: 142.86%; max-width: none; height: auto; margin: -21.43%; }
-@media (min-width: 56rem) { .hero-logo { max-width: none; } }
 
 .platform { display: grid; gap: 3rem; align-items: center; margin-top: 2.5rem; }
 .platform-text { display: grid; gap: 2rem; max-width: 36rem; }
@@ -261,7 +255,6 @@ a:hover { color: var(--accent-dark); }
 .stack text { fill: #fff; font-size: 17px; font-weight: 600; text-anchor: middle; }
 
 @media (min-width: 56rem) {
-  .hero-grid { grid-template-columns: 1fr 24rem; gap: 4rem; }
   .platform { grid-template-columns: 28rem 1fr; gap: 5rem; }
   .split { grid-template-columns: 17rem 1fr; }
 }

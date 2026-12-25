@@ -24,8 +24,7 @@ _data/navigation.yml     Menu links
 _data/calling_codes.yml  Country codes for the contact form
 _config.yml              Site settings
 _config.staging.yml      Extra settings for staging: banner, hidden from search
-assets/                  Stylesheet, script, fonts and the logo files the site uses
-brand/                   Full set of logo files (not published on the site)
+assets/                  Stylesheet, script, fonts and images
 .github/workflows/       Build and publish steps (different in each repository)
 ```
 
@@ -48,8 +47,7 @@ Then open <http://localhost:4000>.
 
 ## Brand
 
-Use `brand/logo-glass.png` on screens and the `flat` files for one-color work, print and
-engraving. The browser tab icon is a simpler version with fewer bars.
+A new logo is being designed. Until then the site uses the company name on its own.
 
 | Use | Color |
 | --- | ----- |
